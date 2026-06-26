@@ -1,0 +1,36 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Virtual env ---
+venv/
+.venv/
+env/
+
+# --- PyInstaller build artifacts ---
+build/
+dist/
+*.manifest
+
+# --- Logs / runtime ---
+logs/
+*.log
+crash_log.txt
+
+# --- Large binaries (giữ trên máy, không đưa lên GitHub) ---
+*.pt
+*.onnx
+*_openvino_model/
+test_image/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# --- Claude local settings ---
+.claude/settings.local.json

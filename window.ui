@@ -1,0 +1,912 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1440</width><height>900</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Conveyor Product Counter</string>
+  </property>
+  <property name="windowIcon">
+   <iconset><normaloff>icons/icon.ico</normaloff>icons/icon.ico</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: #0b1120; color: #e2e8f0;</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="centralLayout">
+    <property name="spacing"><number>0</number></property>
+    <property name="leftMargin"><number>0</number></property>
+    <property name="topMargin"><number>0</number></property>
+    <property name="rightMargin"><number>0</number></property>
+    <property name="bottomMargin"><number>0</number></property>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="font">
+       <font><family>Segoe UI Variable Display</family><pointsize>12</pointsize></font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTabWidget::pane { border: 1px solid #1e3a5f; background-color: #0b1120; }
+QTabBar::tab { background-color: #0d1f3c; color: #94a3b8; padding: 8px 20px; border: 1px solid #1e3a5f; }
+QTabBar::tab:selected { background-color: #1e40af; color: #e2e8f0; }
+QTabBar::tab:hover { background-color: #1e3a5f; }</string>
+      </property>
+      <property name="currentIndex"><number>0</number></property>
+
+      <!-- ===== TAB 1: MAIN ===== -->
+      <widget class="QWidget" name="main">
+       <attribute name="title"><string>Main</string></attribute>
+       <layout class="QVBoxLayout" name="mainTabLayout">
+        <property name="spacing"><number>6</number></property>
+        <property name="leftMargin"><number>8</number></property>
+        <property name="topMargin"><number>8</number></property>
+        <property name="rightMargin"><number>8</number></property>
+        <property name="bottomMargin"><number>8</number></property>
+
+        <!-- TOP BAR -->
+        <item>
+         <layout class="QHBoxLayout" name="topBar">
+          <property name="spacing"><number>10</number></property>
+          <item stretch="1">
+           <widget class="QLabel" name="titleLabel">
+            <property name="text"><string>HỆ THỐNG ĐẾM SẢN PHẨM BĂNG CHUYỀN</string></property>
+            <property name="font">
+             <font><family>Segoe UI Variable Display</family><pointsize>18</pointsize><weight>75</weight><bold>true</bold></font>
+            </property>
+            <property name="styleSheet"><string notr="true">color: #e2e8f0;</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="clockLayout">
+            <property name="spacing"><number>0</number></property>
+            <item>
+             <widget class="QLabel" name="currentDate">
+              <property name="text"><string>01/01/2025</string></property>
+              <property name="font">
+               <font><family>Segoe UI Variable Display</family><pointsize>11</pointsize></font>
+              </property>
+              <property name="alignment"><set>Qt::AlignCenter</set></property>
+              <property name="styleSheet"><string notr="true">color: #94a3b8;</string></property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLCDNumber" name="currentTime">
+              <property name="styleSheet">
+               <string notr="true">color: #22c55e; background: transparent; border: none;</string>
+              </property>
+              <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+              <property name="digitCount"><number>8</number></property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+
+        <!-- SEPARATOR -->
+        <item>
+         <widget class="QFrame" name="topSeparator">
+          <property name="frameShape"><enum>QFrame::HLine</enum></property>
+          <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+          <property name="styleSheet"><string notr="true">background-color: #1e3a5f;</string></property>
+          <property name="maximumHeight"><number>1</number></property>
+         </widget>
+        </item>
+
+        <!-- BODY -->
+        <item stretch="1">
+         <layout class="QHBoxLayout" name="bodyLayout">
+          <property name="spacing"><number>6</number></property>
+
+          <!-- LEFT COLUMN: liveFrame + status + buttons -->
+          <item stretch="55">
+           <layout class="QVBoxLayout" name="leftColumn">
+            <property name="spacing"><number>4</number></property>
+            <item stretch="1">
+             <widget class="QLabel" name="liveFrame">
+              <property name="text"><string>Camera Disconnected</string></property>
+              <property name="scaledContents"><bool>true</bool></property>
+              <property name="alignment"><set>Qt::AlignCenter</set></property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #060d1a; border: 2px solid #1e3a5f; border-radius: 4px; color: #64748b; font-size: 16pt;</string>
+              </property>
+             </widget>
+            </item>
+
+            <!-- STATUS BAR -->
+            <item>
+             <layout class="QHBoxLayout" name="statusBar">
+              <property name="spacing"><number>6</number></property>
+              <item>
+               <widget class="QLabel" name="plcDot">
+                <property name="text"><string></string></property>
+                <property name="minimumSize"><size><width>12</width><height>12</height></size></property>
+                <property name="maximumSize"><size><width>12</width><height>12</height></size></property>
+                <property name="styleSheet"><string notr="true">background-color: #ef4444; border-radius: 6px;</string></property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="plcStatus">
+                <property name="text"><string>PLC</string></property>
+                <property name="font"><font><pointsize>11</pointsize><weight>75</weight><bold>true</bold></font></property>
+                <property name="styleSheet"><string notr="true">color: #ef4444;</string></property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp_status1">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>20</width><height>0</height></size></property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="camDot">
+                <property name="text"><string></string></property>
+                <property name="minimumSize"><size><width>12</width><height>12</height></size></property>
+                <property name="maximumSize"><size><width>12</width><height>12</height></size></property>
+                <property name="styleSheet"><string notr="true">background-color: #ef4444; border-radius: 6px;</string></property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="camStatus">
+                <property name="text"><string>CAM</string></property>
+                <property name="font"><font><pointsize>11</pointsize><weight>75</weight><bold>true</bold></font></property>
+                <property name="styleSheet"><string notr="true">color: #ef4444;</string></property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp_status2">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>20</width><height>0</height></size></property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="useDot">
+                <property name="text"><string></string></property>
+                <property name="minimumSize"><size><width>12</width><height>12</height></size></property>
+                <property name="maximumSize"><size><width>12</width><height>12</height></size></property>
+                <property name="styleSheet"><string notr="true">background-color: #ef4444; border-radius: 6px;</string></property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="useStatus">
+                <property name="text"><string>USE</string></property>
+                <property name="font"><font><pointsize>11</pointsize><weight>75</weight><bold>true</bold></font></property>
+                <property name="styleSheet"><string notr="true">color: #ef4444;</string></property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp_status3">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>20</width><height>0</height></size></property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="trigDot">
+                <property name="text"><string></string></property>
+                <property name="minimumSize"><size><width>12</width><height>12</height></size></property>
+                <property name="maximumSize"><size><width>12</width><height>12</height></size></property>
+                <property name="styleSheet"><string notr="true">background-color: #ef4444; border-radius: 6px;</string></property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="triggerStatus">
+                <property name="text"><string>TRIG</string></property>
+                <property name="font"><font><pointsize>11</pointsize><weight>75</weight><bold>true</bold></font></property>
+                <property name="styleSheet"><string notr="true">color: #ef4444;</string></property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp_status_stretch">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>40</width><height>0</height></size></property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+
+            <!-- BUTTONS BAR -->
+            <item>
+             <layout class="QHBoxLayout" name="buttonsBar">
+              <property name="spacing"><number>8</number></property>
+              <item>
+               <widget class="QPushButton" name="resetButton">
+                <property name="text"><string>RESET COUNTER</string></property>
+                <property name="font"><font><pointsize>12</pointsize><weight>75</weight><bold>true</bold></font></property>
+                <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                <property name="styleSheet">
+                 <string notr="true">QPushButton { background-color: #1e40af; color: white; border: none; border-radius: 6px; padding: 8px 16px; }
+QPushButton:hover { background-color: #2563eb; }
+QPushButton:pressed { background-color: #1e3a8a; }
+QPushButton:disabled { background-color: #475569; color: #cbd5e1; }</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="triggerButton">
+                <property name="text"><string>Virtual Trigger</string></property>
+                <property name="font"><font><pointsize>12</pointsize><weight>75</weight><bold>true</bold></font></property>
+                <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                <property name="styleSheet">
+                 <string notr="true">QPushButton { background-color: #7c3aed; color: white; border: none; border-radius: 6px; padding: 8px 16px; }
+QPushButton:hover { background-color: #8b5cf6; }
+QPushButton:pressed { background-color: #6d28d9; }
+QPushButton:disabled { background-color: #475569; color: #cbd5e1; }</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp_btn_stretch">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>40</width><height>0</height></size></property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+
+          <!-- RIGHT COLUMN: counter grid + total + FPS -->
+          <item stretch="45">
+           <layout class="QVBoxLayout" name="rightColumn">
+            <property name="spacing"><number>4</number></property>
+
+            <!-- COUNTER GRID 5x2 -->
+            <item stretch="1">
+             <layout class="QGridLayout" name="counterGrid" rowstretch="1,1,1,1,1" columnstretch="1,1">
+              <property name="spacing"><number>4</number></property>
+
+              <item row="0" column="0">
+               <widget class="QFrame" name="countFrame_0">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_0"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_0"><property name="text"><string>Class 0</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_0"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QFrame" name="countFrame_1">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_1"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_1"><property name="text"><string>Class 1</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_1"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+
+              <item row="1" column="0">
+               <widget class="QFrame" name="countFrame_2">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_2"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_2"><property name="text"><string>Class 2</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_2"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QFrame" name="countFrame_3">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_3"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_3"><property name="text"><string>Class 3</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_3"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+
+              <item row="2" column="0">
+               <widget class="QFrame" name="countFrame_4">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_4"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_4"><property name="text"><string>Class 4</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_4"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QFrame" name="countFrame_5">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_5"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_5"><property name="text"><string>Class 5</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_5"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+
+              <item row="3" column="0">
+               <widget class="QFrame" name="countFrame_6">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_6"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_6"><property name="text"><string>Class 6</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_6"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QFrame" name="countFrame_7">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_7"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_7"><property name="text"><string>Class 7</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_7"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+
+              <item row="4" column="0">
+               <widget class="QFrame" name="countFrame_8">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_8"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_8"><property name="text"><string>Class 8</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_8"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="QFrame" name="countFrame_9">
+                <property name="styleSheet"><string notr="true">background-color: #0d1f3c; border: 1px solid #1e3a5f; border-radius: 8px;</string></property>
+                <layout class="QVBoxLayout" name="countLayout_9"><property name="spacing"><number>2</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+                 <item><widget class="QLabel" name="classNameLabel_9"><property name="text"><string>Class 9</string></property><property name="styleSheet"><string notr="true">color: #94a3b8; background: transparent; border: none; font-size: 10pt;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                 <item><widget class="QLabel" name="countValueLabel_9"><property name="text"><string>0</string></property><property name="font"><font><pointsize>26</pointsize><weight>75</weight><bold>true</bold></font></property><property name="styleSheet"><string notr="true">color: #e2e8f0; background: transparent; border: none;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                </layout>
+               </widget>
+              </item>
+
+             </layout>
+            </item>
+
+            <!-- TOTAL FRAME -->
+            <item>
+             <widget class="QFrame" name="totalFrame">
+              <property name="styleSheet">
+               <string notr="true">background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #10b981, stop:1 #059669); border-radius: 8px;</string>
+              </property>
+              <layout class="QHBoxLayout" name="totalLayout">
+               <property name="leftMargin"><number>16</number></property>
+               <property name="rightMargin"><number>16</number></property>
+               <property name="topMargin"><number>8</number></property>
+               <property name="bottomMargin"><number>8</number></property>
+               <item>
+                <widget class="QLabel" name="totalTitleLabel">
+                 <property name="text"><string>TỔNG SỐ</string></property>
+                 <property name="font"><font><pointsize>14</pointsize></font></property>
+                 <property name="styleSheet"><string notr="true">color: white; background: transparent; border: none;</string></property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="sp_total_mid">
+                 <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                 <property name="sizeHint" stdset="0"><size><width>40</width><height>0</height></size></property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QLabel" name="totalCountLabel">
+                 <property name="text"><string>0</string></property>
+                 <property name="font"><font><pointsize>32</pointsize><weight>75</weight><bold>true</bold></font></property>
+                 <property name="styleSheet"><string notr="true">color: white; background: transparent; border: none;</string></property>
+                 <property name="alignment"><set>Qt::AlignCenter</set></property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+
+            <!-- FPS + TRACKS -->
+            <item>
+             <layout class="QHBoxLayout" name="infoLayout">
+              <property name="spacing"><number>6</number></property>
+              <item>
+               <widget class="QLabel" name="fpsTitleLabel">
+                <property name="text"><string>FPS:</string></property>
+                <property name="styleSheet"><string notr="true">color: #94a3b8;</string></property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="fpsLabel">
+                <property name="text"><string>--</string></property>
+                <property name="font"><font><pointsize>12</pointsize><weight>75</weight><bold>true</bold></font></property>
+                <property name="styleSheet"><string notr="true">color: #22c55e;</string></property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp_info_mid">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>40</width><height>0</height></size></property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="tracksTitleLabel">
+                <property name="text"><string>Tracks:</string></property>
+                <property name="styleSheet"><string notr="true">color: #94a3b8;</string></property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="trackedLabel">
+                <property name="text"><string>--</string></property>
+                <property name="font"><font><pointsize>12</pointsize><weight>75</weight><bold>true</bold></font></property>
+                <property name="styleSheet"><string notr="true">color: #22c55e;</string></property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="sp_info_end">
+                <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                <property name="sizeHint" stdset="0"><size><width>40</width><height>0</height></size></property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+
+           </layout>
+          </item>
+         </layout>
+        </item>
+
+        <!-- LOG AREA -->
+        <item>
+         <widget class="QPlainTextEdit" name="logLabel">
+          <property name="maximumHeight"><number>90</number></property>
+          <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>8</pointsize></font></property>
+          <property name="styleSheet"><string notr="true">background-color: #060d1a; color: #94a3b8; border: 1px solid #1e3a5f;</string></property>
+          <property name="readOnly"><bool>true</bool></property>
+          <property name="maximumBlockCount"><number>100</number></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ===== TAB 2: CONFIG ===== -->
+      <widget class="QWidget" name="config">
+       <property name="styleSheet"><string notr="true">background-color: white; color: black;</string></property>
+       <attribute name="title"><string>Config</string></attribute>
+       <layout class="QGridLayout" name="configTabLayout">
+        <item row="0" column="0">
+         <layout class="QHBoxLayout" name="configBodyLayout">
+
+          <!-- LEFT: PLC config (unchanged) -->
+          <item stretch="1">
+           <widget class="QGroupBox" name="groupBox">
+            <property name="font">
+             <font><family>Segoe UI Variable Display</family><pointsize>20</pointsize><weight>50</weight><bold>false</bold></font>
+            </property>
+            <property name="styleSheet"><string notr="true">color: black;</string></property>
+            <property name="title"><string>PLC Config</string></property>
+            <layout class="QVBoxLayout" name="plcConfigLayout">
+             <property name="spacing"><number>0</number></property>
+             <item>
+              <layout class="QHBoxLayout" name="plcIpLayout" stretch="1,1">
+               <item>
+                <widget class="QLabel" name="label_3">
+                 <property name="sizePolicy"><sizepolicy hsizetype="Fixed" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+                 <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>20</pointsize><weight>50</weight><bold>false</bold></font></property>
+                 <property name="frameShape"><enum>QFrame::Panel</enum></property>
+                 <property name="frameShadow"><enum>QFrame::Raised</enum></property>
+                 <property name="text"><string>IP:PORT</string></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="plcAddress">
+                 <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>20</pointsize><weight>50</weight><bold>false</bold></font></property>
+                 <property name="placeholderText"><string>192.168.3.40:4003</string></property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="groupBox_3">
+               <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>16</pointsize><weight>50</weight><bold>false</bold></font></property>
+               <property name="title"><string>Internal Relay (M)</string></property>
+               <layout class="QVBoxLayout" name="mRelayLayout">
+                <property name="spacing"><number>0</number></property>
+                <item>
+                 <layout class="QHBoxLayout" name="mTrigLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="label_5"><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>Trig</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="mTrigger"><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="mOKLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="label_6"><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>OK</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="mOK"><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="mNGLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="label_8"><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>NG</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="mNG"><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="mInProgressLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="label_7"><property name="font"><font><family>Arial</family><pointsize>14</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>inProgre</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="mInProgress"><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="mFinishLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="Finish"><property name="font"><font><family>Arial</family><pointsize>15</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>Finish</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="mFinish"><property name="font"><font><family>Arial</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="groupBox_6">
+               <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>16</pointsize><weight>50</weight><bold>false</bold></font></property>
+               <property name="title"><string>Data Register (D)</string></property>
+               <layout class="QVBoxLayout" name="dRegLayout">
+                <property name="spacing"><number>0</number></property>
+                <item>
+                 <layout class="QHBoxLayout" name="dAngleLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="label_4"><property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>Angle</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="dAngle"><property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="dModelLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="label_9"><property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>Model</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="dModel"><property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="dXLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="label_10"><property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>X</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="dX"><property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="dYLayout" stretch="1,5">
+                  <item><widget class="QLabel" name="label_11"><property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property><property name="frameShape"><enum>QFrame::Box</enum></property><property name="frameShadow"><enum>QFrame::Raised</enum></property><property name="lineWidth"><number>2</number></property><property name="text"><string>Y</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                  <item><widget class="QLineEdit" name="dY"><property name="sizePolicy"><sizepolicy hsizetype="Preferred" vsizetype="Fixed"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property><property name="font"><font><family>Segoe UI Variable Display</family><pointsize>15</pointsize></font></property></widget></item>
+                 </layout>
+                </item>
+                <item>
+                 <spacer name="sp_plc_bottom">
+                  <property name="orientation"><enum>Qt::Vertical</enum></property>
+                  <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+                 </spacer>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+
+          <!-- RIGHT: Counting Config + Light Config -->
+          <item stretch="1">
+           <layout class="QVBoxLayout" name="rightConfigLayout">
+            <property name="spacing"><number>8</number></property>
+
+            <!-- Counting Config -->
+            <item>
+             <widget class="QGroupBox" name="countingConfigGroup">
+              <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>16</pointsize></font></property>
+              <property name="styleSheet"><string notr="true">color: black;</string></property>
+              <property name="title"><string>Counting Config</string></property>
+              <layout class="QVBoxLayout" name="countingConfigLayout">
+               <property name="spacing"><number>8</number></property>
+               <item>
+                <layout class="QHBoxLayout" name="confLayout" stretch="1,3">
+                 <item>
+                  <widget class="QLabel" name="confLabel">
+                   <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>14</pointsize></font></property>
+                   <property name="text"><string>Confidence (0-1)</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="confidenceInput">
+                   <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>14</pointsize></font></property>
+                   <property name="placeholderText"><string>0.5</string></property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="lineLayout" stretch="1,3,1">
+                 <item>
+                  <widget class="QLabel" name="linePosLabel">
+                   <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>14</pointsize></font></property>
+                   <property name="text"><string>Line Position</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QSlider" name="linePositionSlider">
+                   <property name="minimum"><number>0</number></property>
+                   <property name="maximum"><number>100</number></property>
+                   <property name="value"><number>50</number></property>
+                   <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="linePositionValueLabel">
+                   <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>14</pointsize></font></property>
+                   <property name="text"><string>50%</string></property>
+                   <property name="alignment"><set>Qt::AlignCenter</set></property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="dirLayout" stretch="1,3">
+                 <item>
+                  <widget class="QLabel" name="dirLabel">
+                   <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>14</pointsize></font></property>
+                   <property name="text"><string>Direction</string></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="countDirectionCombo">
+                   <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>14</pointsize></font></property>
+                   <item><property name="text"><string>Top→Bottom</string></property></item>
+                   <item><property name="text"><string>Bottom→Top</string></property></item>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <spacer name="sp_counting_cfg_bottom">
+                 <property name="orientation"><enum>Qt::Vertical</enum></property>
+                 <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+
+            <!-- Light Config -->
+            <item>
+             <widget class="QGroupBox" name="lightConfigGroup">
+              <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>16</pointsize></font></property>
+              <property name="styleSheet"><string notr="true">color: black;</string></property>
+              <property name="title"><string>Light Config</string></property>
+              <layout class="QVBoxLayout" name="lightConfigLayout">
+               <property name="spacing"><number>8</number></property>
+               <item>
+                <layout class="QHBoxLayout" name="lightChannelLayout" stretch="1,2,1">
+                 <item>
+                  <widget class="QLabel" name="lightChannelLabel">
+                   <property name="font"><font><family>Arial</family><pointsize>14</pointsize></font></property>
+                   <property name="frameShape"><enum>QFrame::Box</enum></property>
+                   <property name="frameShadow"><enum>QFrame::Raised</enum></property>
+                   <property name="lineWidth"><number>2</number></property>
+                   <property name="text"><string>Light Channel</string></property>
+                   <property name="alignment"><set>Qt::AlignCenter</set></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="channel_input">
+                   <property name="font"><font><family>Arial</family><pointsize>14</pointsize></font></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="lightButton">
+                   <property name="font"><font><family>Arial</family><pointsize>14</pointsize></font></property>
+                   <property name="text"><string>Test Light</string></property>
+                   <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+                   <property name="styleSheet">
+                    <string notr="true">QPushButton { background-color: #0ea5e9; color: white; border: none; border-radius: 6px; padding: 6px 12px; }
+QPushButton:hover { background-color: #38bdf8; }
+QPushButton:pressed { background-color: #0284c7; }
+QPushButton:disabled { background-color: #475569; color: #cbd5e1; }</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="lightSourceLayout" stretch="1,1,1,1">
+                 <item>
+                  <widget class="QLabel" name="lightSourceLabel">
+                   <property name="font"><font><family>Arial</family><pointsize>14</pointsize></font></property>
+                   <property name="frameShape"><enum>QFrame::Box</enum></property>
+                   <property name="frameShadow"><enum>QFrame::Raised</enum></property>
+                   <property name="lineWidth"><number>2</number></property>
+                   <property name="text"><string>Light Source</string></property>
+                   <property name="alignment"><set>Qt::AlignCenter</set></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="com_combo">
+                   <property name="font"><font><family>Arial</family><pointsize>14</pointsize></font></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="brightnessLabel">
+                   <property name="font"><font><family>Arial</family><pointsize>14</pointsize></font></property>
+                   <property name="frameShape"><enum>QFrame::Box</enum></property>
+                   <property name="frameShadow"><enum>QFrame::Raised</enum></property>
+                   <property name="lineWidth"><number>2</number></property>
+                   <property name="text"><string>Brightness (0-255)</string></property>
+                   <property name="alignment"><set>Qt::AlignCenter</set></property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="lightIntensity">
+                   <property name="font"><font><family>Arial</family><pointsize>14</pointsize></font></property>
+                   <property name="text"><string>100</string></property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <spacer name="sp_light_cfg_bottom">
+                 <property name="orientation"><enum>Qt::Vertical</enum></property>
+                 <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+
+            <item>
+             <spacer name="sp_right_cfg_bottom">
+              <property name="orientation"><enum>Qt::Vertical</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ===== TAB 3: MODEL ===== -->
+      <widget class="QWidget" name="addModel">
+       <property name="styleSheet"><string notr="true">background-color: #0b1120; color: #e2e8f0;</string></property>
+       <attribute name="title"><string>Model</string></attribute>
+       <layout class="QVBoxLayout" name="modelTabLayout">
+        <property name="spacing"><number>8</number></property>
+        <property name="leftMargin"><number>12</number></property>
+        <property name="topMargin"><number>12</number></property>
+        <property name="rightMargin"><number>12</number></property>
+        <property name="bottomMargin"><number>12</number></property>
+
+        <!-- Model path row -->
+        <item>
+         <layout class="QHBoxLayout" name="modelPathLayout" stretch="0,1,0">
+          <item>
+           <widget class="QLabel" name="modelPathTitleLabel">
+            <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>13</pointsize></font></property>
+            <property name="text"><string>Model Path:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="modelPathInput">
+            <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>13</pointsize></font></property>
+            <property name="placeholderText"><string>path/to/model.pt</string></property>
+            <property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="browseModelButton">
+            <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>13</pointsize></font></property>
+            <property name="text"><string>Browse...</string></property>
+            <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+            <property name="styleSheet"><string notr="true">QPushButton { background-color: #1e40af; color: white; border: none; border-radius: 4px; padding: 6px 12px; }
+QPushButton:hover { background-color: #2563eb; }
+QPushButton:pressed { background-color: #1e3a8a; }
+QPushButton:disabled { background-color: #475569; color: #cbd5e1; }</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <!-- Class names + test frame -->
+        <item stretch="1">
+         <layout class="QHBoxLayout" name="modelBodyLayout" stretch="1,2">
+
+          <!-- Left: class names + load button -->
+          <item>
+           <layout class="QVBoxLayout" name="classNamesLayout">
+            <property name="spacing"><number>4</number></property>
+            <item>
+             <layout class="QHBoxLayout" name="cn0Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn0Label"><property name="text"><string>Class 0:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_0"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn1Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn1Label"><property name="text"><string>Class 1:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_1"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn2Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn2Label"><property name="text"><string>Class 2:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_2"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn3Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn3Label"><property name="text"><string>Class 3:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_3"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn4Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn4Label"><property name="text"><string>Class 4:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_4"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn5Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn5Label"><property name="text"><string>Class 5:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_5"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn6Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn6Label"><property name="text"><string>Class 6:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_6"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn7Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn7Label"><property name="text"><string>Class 7:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_7"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn8Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn8Label"><property name="text"><string>Class 8:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_8"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="cn9Layout" stretch="0,1">
+              <item><widget class="QLabel" name="cn9Label"><property name="text"><string>Class 9:</string></property><property name="font"><font><pointsize>12</pointsize></font></property></widget></item>
+              <item><widget class="QLineEdit" name="className_9"><property name="font"><font><pointsize>12</pointsize></font></property><property name="styleSheet"><string notr="true">background-color: #0d1f3c; color: #e2e8f0; border: 1px solid #1e3a5f; border-radius: 4px; padding: 4px;</string></property></widget></item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QPushButton" name="loadModelButton">
+              <property name="font"><font><family>Segoe UI Variable Display</family><pointsize>14</pointsize><weight>75</weight><bold>true</bold></font></property>
+              <property name="text"><string>Load Model</string></property>
+              <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+              <property name="styleSheet"><string notr="true">QPushButton { background-color: #10b981; color: white; border: none; border-radius: 6px; padding: 8px 16px; }
+QPushButton:hover { background-color: #34d399; }
+QPushButton:pressed { background-color: #059669; }
+QPushButton:disabled { background-color: #475569; color: #cbd5e1; }</string></property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="sp_classnames_bottom">
+              <property name="orientation"><enum>Qt::Vertical</enum></property>
+              <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+
+          <!-- Right: test frame -->
+          <item>
+           <widget class="QLabel" name="testFrame">
+            <property name="text"><string>Test Preview</string></property>
+            <property name="scaledContents"><bool>true</bool></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="styleSheet">
+             <string notr="true">background-color: #060d1a; border: 2px solid #1e3a5f; border-radius: 4px; color: #64748b; font-size: 14pt;</string>
+            </property>
+           </widget>
+          </item>
+
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

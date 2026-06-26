@@ -1,0 +1,47 @@
+{
+    "app": {
+        "password": "000000"
+    },
+    "plc": {
+        "ip": "192.168.3.39:4000",
+        "Trigger": "M21",
+        "inProgress": "M27",
+        "Finish": "M23",
+        "OK": "M25",
+        "NG": "M26",
+        "Model": "D120011",
+        "Angle": "D108",
+        "X": "D104",
+        "Y": "D106"
+    },
+    "vision": {
+        "model_path": "C:/Vision/Detect/Vision/yolo26s.pt",
+        "confidence": "0.5",
+        "imgsz": 640,
+        "roi_y1": 0,
+        "roi_y2": 100,
+        "cpu_threads": 0,
+        "line_position": 60,
+        "direction": "Top\u00e2\u2020\u2019Bottom",
+        "class_0": "Class 0",
+        "class_1": "Class 1",
+        "class_2": "Class 2",
+        "class_3": "Class 3",
+        "class_4": "Class 4",
+        "class_5": "Class 5",
+        "class_6": "Class 6",
+        "class_7": "Class 7",
+        "class_8": "Class 8",
+        "class_9": "Class 9"
+    },
+    "camera": {
+        "exposure_us": 0,
+        "gain": 0,
+        "capture_interval_ms": 150
+    },
+    "light": {
+        "COM": "COM15",
+        "channel": 1,
+        "intensity": "0"
+    }
+}
